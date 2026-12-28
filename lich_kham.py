@@ -20,7 +20,7 @@ def check_time(text):
 def check_doctor(code):
     """Chuẩn hóa và kiểm tra mã bác sĩ."""
     value = code.strip().upper()
-    if len(value) != 5 or value[:2] != "BS" or not value[2:].isdigit():
+    if len(value) != 5 or value[:2] != "BS" or not (value[2:].isascii() and value[2:].isdigit()):
         raise ValueError("Mã bác sĩ phải có dạng BS và 3 chữ số")
     return value
 
